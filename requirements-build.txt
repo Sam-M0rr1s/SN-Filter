@@ -1,0 +1,9 @@
+# Runtime dependencies of the desktop app
+customtkinter
+flask
+flask-sqlalchemy
+pandas
+pyperclip
+requests
+# Packaging
+pyinstaller
