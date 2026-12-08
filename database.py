@@ -3,11 +3,12 @@ import re
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 
+import app_paths
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-app = Flask(__name__)
-os.makedirs(app.instance_path, exist_ok=True)
-DB_PATH = os.path.join(app.instance_path, 'serial_numbers.db')
+DB_PATH = app_paths.db_path()  # user's app-data folder, see app_paths.py
+app = Flask(__name__, instance_path=app_paths.data_dir())
 app.config['SQLALCHEMY_DATABASE_URI'] = f"sqlite:///{DB_PATH}"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 

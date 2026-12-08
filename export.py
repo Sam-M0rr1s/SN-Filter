@@ -1,8 +1,9 @@
 import csv
 import os
+import app_paths
 from database import get_all_rows, sanitize_table_name
  
-OUTPUT_DIR = "exports"
+OUTPUT_DIR = app_paths.exports_dir()  # Documents/SN Filter/exports
  
  
 def _action_for_make(make):

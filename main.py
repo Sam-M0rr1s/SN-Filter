@@ -5,7 +5,7 @@ from tkinter import ttk, simpledialog, messagebox, filedialog
 from SN_filter import parse_scan
 from device_type import get_warranty_info
 from database import save_serial, get_all_rows
-from export import export_batch
+from export import export_batch, OUTPUT_DIR
 from bulk_import import bulk_import
 from Clipboard_export import copy_serials_to_clipboard
 
@@ -304,7 +304,7 @@ class App(ctk.CTk):
         )
         target = target.strip() if target else self.batch_name
         export_batch(target)
-        messagebox.showinfo("Export complete", f"Exported '{target}' to the exports folder.")
+        messagebox.showinfo("Export complete", f"Exported '{target}' to {OUTPUT_DIR}")
 
 
 if __name__ == "__main__":
